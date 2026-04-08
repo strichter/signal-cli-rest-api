@@ -14,7 +14,7 @@ import (
 const supervisorctlConfigTemplate = `
 [program:%s]
 process_name=%s
-command=bash -c "nc -l -p %d <%s | signal-cli --output=json --config %s%s jsonRpc%s%s%s >%s"
+command=bash -c "export JAVA_HOME=/opt/java/openjdk && nc -l -p %d <%s | signal-cli --output=json --config %s%s jsonRpc%s%s%s >%s"
 autostart=true
 autorestart=true
 startretries=10
